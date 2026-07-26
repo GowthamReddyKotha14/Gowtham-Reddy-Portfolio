@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kotha Gowtham Reddy — AI, Data & Game Systems</title>
-<meta name="description" content="Kotha Gowtham Reddy — Computer Science graduate student specializing in AI/Data Science, Data Analytics, and Unity game development.">
+<title>Kotha Gowtham Reddy — AI &amp; Data Engineering</title>
+<meta name="description" content="Kotha Gowtham Reddy — Computer Science graduate student specializing in AI/Data Science and Big Data Analytics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@
   @media(max-width:700px){.hud{grid-template-columns:repeat(2,1fr);} .hud-cell:nth-child(2){border-right:none;}}
 
   /* SECTION HEADERS */
-  section{padding:6rem 0;position:relative;z-index:1;}
+  section{padding:6rem 0;position:relative;z-index:1;scroll-margin-top:80px;}
   .s-eyebrow{
     font-family:var(--mono);color:var(--amber);font-size:0.82rem;
     display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;
@@ -213,6 +213,13 @@
   .proj-bullets{color:var(--muted);font-size:0.86rem;}
   .proj-bullets li{margin-bottom:0.35rem;list-style:none;padding-left:1.1rem;position:relative;}
   .proj-bullets li::before{content:'–';position:absolute;left:0;color:var(--mint);}
+  .proj-link{
+    font-family:var(--mono);font-size:0.82rem;color:var(--text);
+    display:inline-flex;align-items:center;gap:0.4rem;
+    border-top:1px solid var(--line);padding-top:0.9rem;margin-top:0.2rem;
+    transition:color .2s;
+  }
+  .proj-link:hover{color:var(--mint);}
   @media(max-width:800px){.proj-grid{grid-template-columns:1fr;}}
 
   /* CERTS */
@@ -221,6 +228,7 @@
     display:flex;align-items:center;gap:1rem;background:var(--bg-panel);
     border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;
   }
+  .cert-item.progress{border-style:dashed;}
   .cert-icon{
     width:34px;height:34px;border-radius:8px;background:rgba(124,255,196,0.1);
     display:flex;align-items:center;justify-content:center;color:var(--mint);flex-shrink:0;
@@ -264,7 +272,7 @@
     <a href="#projects">Projects</a>
     <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
-    <a href="resume%20.pdf" download target="_blank" class="nav-resume" id="resumeLink">Resume ↓</a>
+    <a href="resume.pdf" download target="_blank" class="nav-resume" id="resumeLink">Resume ↓</a>
   </div>
   <button class="hamburger" id="hbg">☰</button>
 </nav>
@@ -282,11 +290,11 @@
   <div class="hero-inner">
     <div class="hero-eyebrow">Open to relocate · Available for full-time & internship roles</div>
     <h1 class="hero-name">Kotha Gowtham<br><span class="highlight">Reddy</span></h1>
-    <p class="hero-bio">Computer Science graduate student building at the intersection of <strong>AI &amp; Data Science</strong>, <strong>data analytics</strong>, and <strong>game systems</strong> — from predictive ML models and BI dashboards to gameplay mechanics built in Unity.</p>
+    <p class="hero-bio">Computer Science graduate student building at the intersection of <strong>AI &amp; Data Science</strong> and <strong>data analytics</strong> — from distributed Spark and Hadoop pipelines to the BI dashboards that make the output usable.</p>
     <div class="hero-tags">
       <span class="hero-tag">AI &amp; Data Science</span>
       <span class="hero-tag">Data Analytics</span>
-      <span class="hero-tag">Game Development</span>
+      <span class="hero-tag">Big Data</span>
       <span class="hero-tag">Full-Stack</span>
     </div>
     <div class="hero-cta">
@@ -294,10 +302,10 @@
       <a href="#experience" class="btn btn-outline">See Experience</a>
     </div>
     <div class="hud">
-      <div class="hud-cell"><div class="val">6+</div><div class="lbl">Languages</div></div>
+      <div class="hud-cell"><div class="val">5</div><div class="lbl">Languages</div></div>
       <div class="hud-cell"><div class="val">3</div><div class="lbl">Internships</div></div>
       <div class="hud-cell"><div class="val">4</div><div class="lbl">Certifications</div></div>
-      <div class="hud-cell"><div class="val">3.0</div><div class="lbl">Grad GPA</div></div>
+      <div class="hud-cell"><div class="val">3.1</div><div class="lbl">Grad GPA</div></div>
     </div>
   </div>
 </section>
@@ -309,14 +317,14 @@
     <h2 class="s-title reveal">About Me</h2>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I'm a Master's student in <strong>Computer Science at Bowling Green State University</strong>, with an undergraduate background in <strong>Artificial Intelligence &amp; Data Science</strong>. My work spans building predictive ML models, cleaning and visualizing data in Power BI and Tableau, developing full-stack web apps, and building game mechanics in Unity with C#.</p>
+        <p>I'm a Master's student in <strong>Computer Science at Bowling Green State University</strong>, with an undergraduate background in <strong>Artificial Intelligence &amp; Data Science</strong>. My work spans building predictive ML models, cleaning and visualizing data in Power BI and Tableau, and developing full-stack web apps on top of distributed data pipelines.</p>
         <p>I've interned at <strong>DRDO</strong> (India's Defence Research and Development Organisation) on backend data pipelines, and at a data analytics firm building dashboards used by 50+ business stakeholders. I like projects that combine analytical rigor with hands-on building — whether that's a fraud-style prediction model or a playable prototype.</p>
       </div>
       <div class="reveal">
         <div class="edu-card">
           <div class="school">Bowling Green State University</div>
           <div class="degree">M.S. in Computer Science</div>
-          <div class="meta">Aug 2025 – May 2027 · CGPA 3.0/4.0</div>
+          <div class="meta">Aug 2025 – May 2027 · CGPA 3.1/4.0</div>
         </div>
         <div class="edu-card">
           <div class="school">Guru Nanak Institute of Technical Campus</div>
@@ -338,12 +346,6 @@
         <div class="cat">Programming Languages</div>
         <div class="skill-tags">
           <span class="skill-tag">C#</span><span class="skill-tag">Python</span><span class="skill-tag">C</span><span class="skill-tag">JavaScript</span><span class="skill-tag">SQL</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="cat">Game Development</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Unity Engine</span><span class="skill-tag">Game Physics</span><span class="skill-tag">3D Modeling Integration</span><span class="skill-tag">Game Mechanics Design</span>
         </div>
       </div>
       <div class="skill-card reveal">
@@ -428,65 +430,68 @@
       <div class="proj-card reveal">
         <div class="proj-top">
           <div>
-            <div class="proj-title">Predictive Analytics System</div>
-            <div class="proj-stack">Python · Scikit-learn · Pandas</div>
+            <div class="proj-title">Big Data Weather Analytics</div>
+            <div class="proj-stack">Python · Apache Spark · PySpark</div>
           </div>
-          <span class="proj-badge">85% Accuracy</span>
+          <span class="proj-badge">Spark</span>
         </div>
-        <p class="proj-desc">Machine learning system forecasting trends using supervised algorithms.</p>
+        <p class="proj-desc">Distributed climate analytics pipeline built on NOAA weather data.</p>
         <ul class="proj-bullets">
-          <li>Built a data preprocessing pipeline handling 5,000+ records, including feature engineering and normalization</li>
-          <li>Applied Random Forest and Gradient Boosting for classification tasks</li>
-          <li>Visualized model performance and feature importance with Matplotlib and Seaborn</li>
+          <li>Processed and analyzed large NOAA weather datasets using Apache Spark distributed pipelines</li>
+          <li>Performed statistical analysis on historical weather observations</li>
+          <li>Generated visualizations for climate trends</li>
         </ul>
+        <a class="proj-link" href="https://github.com/GowthamReddyKotha14/big-data-weather-analytics" target="_blank" rel="noopener">⌥ View repo →</a>
       </div>
 
       <div class="proj-card reveal">
         <div class="proj-top">
           <div>
-            <div class="proj-title">Snowflake Snowsight Visualization</div>
-            <div class="proj-stack">Snowflake · Tableau · Power BI</div>
+            <div class="proj-title">Big Data Platform with Docker</div>
+            <div class="proj-stack">Docker · Hadoop · Spark · Hive · HBase · MongoDB · Cassandra</div>
           </div>
-          <span class="proj-badge">Cloud BI</span>
+          <span class="proj-badge">Cluster</span>
         </div>
-        <p class="proj-desc">Interactive analytics dashboard for customer behavior and sales trends.</p>
+        <p class="proj-desc">Containerized big data environment integrating six distributed systems.</p>
         <ul class="proj-bullets">
-          <li>Integrated Snowflake with Tableau and Power BI for advanced cross-functional reporting</li>
-          <li>Implemented data visualization best practices for actionable business insight</li>
-          <li>Optimized query performance for real-time analytics</li>
+          <li>Built a Docker-based big data environment integrating Hadoop, Spark, Hive, HBase, MongoDB, and Cassandra</li>
+          <li>Configured distributed storage with HDFS and resource management using YARN</li>
+          <li>Demonstrated cluster management across the stack</li>
         </ul>
+        <a class="proj-link" href="https://github.com/GowthamReddyKotha14/big-data-platform-docker" target="_blank" rel="noopener">⌥ View repo →</a>
       </div>
 
       <div class="proj-card reveal">
         <div class="proj-top">
           <div>
-            <div class="proj-title">Real-Time Web Application</div>
-            <div class="proj-stack">React.js · Node.js · MongoDB</div>
+            <div class="proj-title">Weather Data Analytics with Hadoop</div>
+            <div class="proj-stack">Python · Hadoop · MapReduce</div>
           </div>
-          <span class="proj-badge">Full-Stack</span>
+          <span class="proj-badge">5.4M+ records</span>
         </div>
-        <p class="proj-desc">Full-stack app with real-time client-server data synchronization.</p>
+        <p class="proj-desc">MapReduce workflows over multi-million-row NOAA observation data.</p>
         <ul class="proj-bullets">
-          <li>Built RESTful APIs for seamless client-server communication</li>
-          <li>Designed a responsive UI ensuring cross-device compatibility</li>
-          <li>Integrated authentication and authorization for secure access</li>
+          <li>Processed 5.4M+ NOAA weather observations using Hadoop and MapReduce</li>
+          <li>Built automated analytical workflows on top of the processed data</li>
         </ul>
+        <a class="proj-link" href="https://github.com/GowthamReddyKotha14/weather-data-analytics-hadoop" target="_blank" rel="noopener">⌥ View repo →</a>
       </div>
 
       <div class="proj-card reveal">
         <div class="proj-top">
           <div>
-            <div class="proj-title">Data Analytics Dashboard</div>
-            <div class="proj-stack">Python · Pandas · Power BI</div>
+            <div class="proj-title">NoSQL E-Commerce Analytics</div>
+            <div class="proj-stack">MongoDB · Cassandra</div>
           </div>
-          <span class="proj-badge">60% Faster</span>
+          <span class="proj-badge">NoSQL</span>
         </div>
-        <p class="proj-desc">End-to-end analytics solution from raw data to interactive dashboard.</p>
+        <p class="proj-desc">Schema design and query analytics across two NoSQL paradigms.</p>
         <ul class="proj-bullets">
-          <li>Cleaned and transformed data using Pandas and NumPy</li>
-          <li>Built interactive Power BI dashboards for key performance metrics</li>
-          <li>Automated workflows with Power Query, cutting prep time by 60%</li>
+          <li>Designed scalable document and wide-column schemas</li>
+          <li>Implemented analytical queries across both stores</li>
+          <li>Evaluated NoSQL database trade-offs for the e-commerce use case</li>
         </ul>
+        <a class="proj-link" href="https://github.com/GowthamReddyKotha14/nosql-database-project" target="_blank" rel="noopener">⌥ View repo →</a>
       </div>
 
     </div>
@@ -499,6 +504,13 @@
     <div class="s-eyebrow reveal">Recognition</div>
     <h2 class="s-title reveal">Certifications</h2>
     <div class="cert-list">
+      <div class="cert-item progress reveal">
+        <div class="cert-icon">IP</div>
+        <div>
+          <div class="cert-name">IBM Generative AI Engineering Professional Certificate</div>
+          <div class="cert-desc">IBM · In Progress</div>
+        </div>
+      </div>
       <div class="cert-item reveal">
         <div class="cert-icon">DA</div>
         <div>
@@ -539,7 +551,7 @@
     <div class="contact-card reveal">
       <p style="color:var(--muted)">Open to relocation for full-time roles and internships in AI/ML, data analytics, and software engineering.</p>
       <div class="contact-links">
-        <a href="mailto:gowthamreddykotha1@gmail.com" class="contact-link">✉ Email</a>
+        <a href="mailto:gkotha@bgsu.edu" class="contact-link">✉ Email</a>
         <a href="tel:+14194949440" class="contact-link">☎ (+1) 419-494-9440</a>
         <a href="http://linkedin.com/in/gowtham-reddy-kotha-6a3b87299" target="_blank" rel="noopener" class="contact-link">in LinkedIn</a>
         <a href="https://github.com/GowthamReddyKotha14" target="_blank" rel="noopener" class="contact-link">⌥ GitHub</a>
