@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- site-v3 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kotha Gowtham Reddy — Portfolio</title>
@@ -78,7 +79,7 @@
     flex-direction:column;padding:1rem 2rem;gap:1rem;
   }
   .mobile-menu.open{display:flex;}
-  @media(max-width:760px){
+  @media(max-width:920px){
     .nav-links{display:none;}
     .hamburger{display:block;}
   }
@@ -222,22 +223,6 @@
   .proj-link:hover{color:var(--mint);}
   @media(max-width:800px){.proj-grid{grid-template-columns:1fr;}}
 
-  /* CERTS */
-  .cert-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
-  .cert-item{
-    display:flex;align-items:center;gap:1rem;background:var(--bg-panel);
-    border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;
-  }
-  .cert-item.progress{border-style:dashed;}
-  .cert-icon{
-    width:34px;height:34px;border-radius:8px;background:rgba(124,255,196,0.1);
-    display:flex;align-items:center;justify-content:center;color:var(--mint);flex-shrink:0;
-    font-family:var(--mono);font-weight:700;
-  }
-  .cert-name{font-weight:600;font-size:0.92rem;}
-  .cert-desc{color:var(--muted);font-size:0.8rem;margin-top:0.15rem;}
-  @media(max-width:700px){.cert-list{grid-template-columns:1fr;}}
-
   /* CONTACT */
   #contact .inner{text-align:center;}
   .contact-card{
@@ -259,6 +244,45 @@
   /* reveal animation */
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
   .reveal.show{opacity:1;transform:translateY(0);}
+
+  /* TYPED ROLE */
+  .typed-line{font-family:var(--mono);font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:600;color:var(--mint);min-height:1.7em;margin-bottom:1.8rem;}
+  .typed-line .lead{color:var(--muted);font-weight:500;}
+  .caret{display:inline-block;width:0.55em;height:1.1em;margin-left:3px;background:var(--mint);vertical-align:-0.18em;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* EDUCATION + CERT CARDS */
+  .about-solo{max-width:760px;}
+  .about-solo p{color:var(--muted);margin-bottom:1rem;font-size:1.05rem;}
+  .about-solo strong{color:var(--text);}
+  .sub-label{font-weight:700;font-size:1.15rem;margin:3rem 0 1.2rem;scroll-margin-top:90px;}
+  .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;}
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+  .glow-card{
+    position:relative;border:1px solid transparent;border-radius:18px;padding:1.7rem;
+    background:linear-gradient(var(--bg-panel),var(--bg-panel)) padding-box,
+      linear-gradient(135deg,var(--mint),var(--line) 40%,var(--line) 60%,var(--violet)) border-box;
+    transition:transform .25s,box-shadow .25s,opacity .6s;
+  }
+  .glow-card.show:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(124,255,196,0.10);}
+  .card-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(124,255,196,0.1);color:var(--mint);margin-bottom:1.1rem;}
+  .card-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .card-h{font-size:1.2rem;font-weight:700;line-height:1.3;}
+  .card-org{color:var(--mint);font-size:0.95rem;margin-top:0.35rem;}
+  .card-meta{color:var(--muted);font-family:var(--mono);font-size:0.8rem;margin-top:0.6rem;}
+  .card-rule{border:none;border-top:1px solid var(--line);margin:1.2rem 0;}
+  .card-small{color:var(--muted);font-size:0.8rem;margin-bottom:0.7rem;}
+  .cert-rows{list-style:none;margin:1.1rem 0 0;padding:0;}
+  .cert-rows li{padding:0.8rem 0;border-top:1px solid var(--line);}
+  .cert-rows li:last-child{padding-bottom:0;}
+  .cert-rows b{display:block;font-size:0.92rem;font-weight:600;line-height:1.4;}
+  .cert-rows span{color:var(--muted);font-size:0.8rem;}
+  .proj-links{display:flex;gap:1.4rem;border-top:1px solid var(--line);padding-top:0.9rem;margin-top:0.2rem;}
+  .proj-links .proj-link{border-top:none;padding-top:0;margin-top:0;}
+  .proj-card.wide{grid-column:1/-1;}
+  @media(max-width:900px){.cert-grid{grid-template-columns:1fr;}}
+  @media(max-width:760px){.edu-grid{grid-template-columns:1fr;}}
+  @media(prefers-reduced-motion:reduce){.caret{animation:none;}.reveal{opacity:1;transform:none;transition:none;}}
 </style>
 </head>
 <body>
@@ -267,21 +291,23 @@
   <div class="nav-logo"><span class="dot"></span>KGR.dev</div>
   <div class="nav-links" id="navLinks">
     <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Certifications</a>
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
-    <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
-    <a href="resume.pdf" download target="_blank" class="nav-resume" id="resumeLink">Resume ↓</a>
+    <a href="resume.pdf" target="_blank" rel="noopener" class="nav-resume" id="resumeLink">Resume ↓</a>
   </div>
   <button class="hamburger" id="hbg">☰</button>
 </nav>
 <div class="mobile-menu" id="mob">
   <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#certifications">Certifications</a>
   <a href="#skills">Skills</a>
   <a href="#experience">Experience</a>
   <a href="#projects">Projects</a>
-  <a href="#certifications">Certifications</a>
   <a href="#contact">Contact</a>
 </div>
 
@@ -291,6 +317,7 @@
     <div class="hero-eyebrow">Open to relocate · Available for full-time & internship roles</div>
     <h1 class="hero-name">Kotha Gowtham<br><span class="highlight">Reddy</span></h1>
     <p class="hero-bio">Computer Science graduate student working across <strong>software, data, AI/ML and cloud</strong> — from web apps and APIs to data pipelines, dashboards and machine learning models.</p>
+    <div class="typed-line" aria-hidden="true"><span class="lead">I'm a </span><span id="typedRole">Software Engineer</span><span class="caret"></span></div>
     <div class="hero-tags">
       <span class="hero-tag">Software &amp; Web</span>
       <span class="hero-tag">Data &amp; Analytics</span>
@@ -303,9 +330,9 @@
     </div>
     <div class="hud">
       <div class="hud-cell"><div class="val">7</div><div class="lbl">Languages</div></div>
-      <div class="hud-cell"><div class="val">3</div><div class="lbl">Internships</div></div>
-      <div class="hud-cell"><div class="val">4</div><div class="lbl">Certifications</div></div>
-      <div class="hud-cell"><div class="val">3.1</div><div class="lbl">Grad GPA</div></div>
+      <div class="hud-cell"><div class="val">7</div><div class="lbl">Projects</div></div>
+      <div class="hud-cell"><div class="val">10</div><div class="lbl">Certifications</div></div>
+      <div class="hud-cell"><div class="val">3.4</div><div class="lbl">Grad GPA</div></div>
     </div>
   </div>
 </section>
@@ -314,24 +341,64 @@
 <section id="about">
   <div class="inner">
     <div class="s-eyebrow reveal">Who I Am</div>
-    <h2 class="s-title reveal">About Me</h2>
-    <div class="about-grid">
-      <div class="about-text reveal">
+    <h2 class="s-title reveal" style="margin-bottom:1.8rem">About Me</h2>
+    <div class="about-solo reveal">
         <p>I'm a Master's student in <strong>Computer Science at Bowling Green State University</strong>, with an undergraduate background in <strong>Artificial Intelligence &amp; Data Science</strong>.</p>
         <p>My work covers the full path from raw data to a finished product: building web apps and APIs, designing databases, processing large datasets, creating dashboards, training machine learning models, and testing and deploying the results.</p>
         <p>I like projects that combine careful analysis with hands-on building, and I pick the tools that fit the problem.</p>
       </div>
-      <div class="reveal">
-        <div class="edu-card">
-          <div class="school">Bowling Green State University</div>
-          <div class="degree">M.S. in Computer Science</div>
-          <div class="meta">Aug 2025 – May 2027 · CGPA 3.1/4.0</div>
-        </div>
-        <div class="edu-card">
-          <div class="school">Guru Nanak Institute of Technical Campus</div>
-          <div class="degree">B.E. in Artificial Intelligence &amp; Data Science</div>
-          <div class="meta">Aug 2021 – May 2025 · CGPA 7.5/10.0</div>
-        </div>
+
+    <h3 class="sub-label reveal" id="education">Education</h3>
+    <div class="edu-grid">
+      <div class="glow-card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500M22 9v6"/></svg></div>
+        <div class="card-h">Master of Science, Computer Science</div>
+        <div class="card-org">Bowling Green State University, Ohio</div>
+        <div class="card-meta">Aug 2025 – May 2027 (expected) · GPA 3.4/4.0</div>
+        <hr class="card-rule">
+        <div class="card-small">Coursework</div>
+        <div class="skill-tags"><span class="skill-tag">Algorithms</span><span class="skill-tag">Distributed Databases</span><span class="skill-tag">Computer Systems Security</span></div>
+      </div>
+      <div class="glow-card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500M22 9v6"/></svg></div>
+        <div class="card-h">Bachelor of Engineering, AI &amp; Data Science</div>
+        <div class="card-org">Guru Nanak Institute of Technical Campus, India</div>
+        <div class="card-meta">Aug 2021 – May 2025 · CGPA 7.5/10.0</div>
+        <hr class="card-rule">
+        <div class="card-small">Focus</div>
+        <div class="skill-tags"><span class="skill-tag">Artificial Intelligence</span><span class="skill-tag">Data Science</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub-label reveal" id="certifications">Certifications</h3>
+    <div class="cert-grid">
+      <div class="glow-card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.500 4.500 0 01-.5-8.970A6 6 0 0118 10.500 3.800 3.800 0 0117.500 18z"/></svg></div>
+        <div class="card-h">Cloud &amp; DevOps</div>
+        <ul class="cert-rows">
+          <li><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services</span></li>
+          <li><b>Professional Machine Learning Engineer</b><span>Google Cloud</span></li>
+          <li><b>GitHub Actions (GH-200)</b><span>GitHub</span></li>
+        </ul>
+      </div>
+      <div class="glow-card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <div class="card-h">AI &amp; Machine Learning</div>
+        <ul class="cert-rows">
+          <li><b>Claude with the Anthropic API</b><span>Anthropic</span></li>
+          <li><b>AI Engineering Professional Certificate</b><span>IBM</span></li>
+          <li><b>Deep Learning Specialization</b><span>DeepLearning.AI</span></li>
+        </ul>
+      </div>
+      <div class="glow-card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <div class="card-h">Data &amp; Programming</div>
+        <ul class="cert-rows">
+          <li><b>Data Analytics</b><span>NxtWave</span></li>
+          <li><b>Python Programming</b><span>NxtWave</span></li>
+          <li><b>MySQL Database</b><span>NxtWave</span></li>
+          <li><b>Web Development</b><span>NxtWave</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -414,40 +481,42 @@
     <h2 class="s-title reveal">Experience</h2>
 
     <div class="exp-item reveal">
-      <div class="exp-role">Student Web Developer</div>
-      <div class="exp-co">Tucker Center · Bowling Green State University</div>
-      <div class="exp-date">Jan 2026 – Apr 2026</div>
+      <div class="exp-role">ML Research Assistant</div>
+      <div class="exp-co">Bowling Green State University · Bowling Green, OH</div>
+      <div class="exp-date">Aug 2025 – Present</div>
       <ul class="exp-bullets">
-        <li>Maintained and updated web pages and digital content for the Tucker Center using HTML, CSS, and JavaScript</li>
-        <li>Collaborated with staff to translate content and design requests into working web updates</li>
-        <li>Ensured pages were responsive, on-brand, and consistent across devices</li>
-        <li>Prioritized multiple content requests and turnarounds while meeting deadlines</li>
+        <li>Developed Python data processing and validation workflows, reducing data preparation time by 30%</li>
+        <li>Built repeatable image and sensor data preprocessing pipelines, including dataset versioning</li>
+        <li>Evaluated 10+ software and model configurations for performance, prediction quality and resource use</li>
+        <li>Optimized edge inference workflows, reducing latency by 25%</li>
       </ul>
     </div>
 
     <div class="exp-item reveal">
-      <div class="exp-role">Software Engineering Intern</div>
-      <div class="exp-co">DRDO (Defence Research and Development Organisation) · Hyderabad, India</div>
-      <div class="exp-date">Jun 2024 – Aug 2024</div>
+      <div class="exp-role">Software Engineer – Full-Stack Development</div>
+      <div class="exp-co">Tata Consultancy Services · India</div>
+      <div class="exp-date">Sep 2023 – Jun 2025</div>
       <ul class="exp-bullets">
-        <li>Assisted in developing data-driven applications using Python and SQL, supporting backend data processing workflows</li>
-        <li>Implemented backend logic for data validation, transformation, and storage, improving data reliability</li>
-        <li>Debugged and optimized application code to enhance performance and maintainability</li>
-        <li>Worked in an agile environment, participating in sprint planning and code reviews</li>
+        <li>Developed 15+ REST APIs across 5+ Spring Boot microservices, reducing response latency by 30%</li>
+        <li>Built React and TypeScript dashboards integrated with backend services</li>
+        <li>Designed PostgreSQL schemas and optimized SQL queries for data-driven features</li>
+        <li>Deployed backend services on AWS and used Kafka for asynchronous event processing</li>
+        <li>Applied test-driven development with JUnit and Mockito, reaching 90% coverage</li>
       </ul>
     </div>
 
     <div class="exp-item reveal">
-      <div class="exp-role">Data Analytics Intern</div>
-      <div class="exp-co">Tech Solutions Pvt. Ltd. · Hyderabad, India</div>
-      <div class="exp-date">Jan 2024 – May 2024</div>
+      <div class="exp-role">Software Development Intern</div>
+      <div class="exp-co">Flipkart · India</div>
+      <div class="exp-date">Jan 2023 – Aug 2023</div>
       <ul class="exp-bullets">
-        <li>Analyzed large datasets using Python (Pandas, NumPy) to identify business trends and generate actionable insights</li>
-        <li>Developed interactive Power BI and Tableau dashboards, improving data accessibility for 50+ business users</li>
-        <li>Performed data cleaning and transformation using Excel and Power Query, ensuring data quality</li>
-        <li>Automated reporting workflows, reducing manual reporting time by 40% through Python scripting</li>
+        <li>Integrated AI recommendation models into Python and Flask REST APIs handling 75,000+ daily predictions</li>
+        <li>Built SQL and Apache Spark pipelines to transform product data, reducing feature processing time by 40%</li>
+        <li>Trained TensorFlow ranking models and improved top-K recommendation relevance by 15%</li>
+        <li>Supported Docker and MLflow deployment and rollback workflows</li>
       </ul>
     </div>
+
   </div>
 </section>
 
@@ -457,6 +526,67 @@
     <div class="s-eyebrow reveal">Selected Work</div>
     <h2 class="s-title reveal">Projects</h2>
     <div class="proj-grid">
+
+      <div class="proj-card wide reveal">
+        <div class="proj-top">
+          <div>
+            <div class="proj-title">A11y Sentinel</div>
+            <div class="proj-stack">Python · Playwright · Anthropic API · DuckDB · GitHub Actions</div>
+          </div>
+          <span class="proj-badge">AI + Testing</span>
+        </div>
+        <p class="proj-desc">Catches website accessibility regressions before they ship, and re-scans each proposed fix to confirm it works.</p>
+        <ul class="proj-bullets">
+          <li>Scans sites in a real browser against WCAG 2.1 A/AA</li>
+          <li>Tracks new, fixed and open issues across scans</li>
+          <li>Fails a pull request only when it adds new serious violations</li>
+        </ul>
+        <div class="proj-links">
+          <a class="proj-link" href="https://gowthamreddykotha14.github.io/a11y-sentinel/" target="_blank" rel="noopener">▶ Live demo</a>
+          <a class="proj-link" href="https://github.com/GowthamReddyKotha14/a11y-sentinel" target="_blank" rel="noopener">⌥ View repo →</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <div>
+            <div class="proj-title">CartCompass</div>
+            <div class="proj-stack">Python · REST APIs · OAuth 2.0 · SQLite · Pyodide</div>
+          </div>
+          <span class="proj-badge">Full app</span>
+        </div>
+        <p class="proj-desc">Finds the nearby store that sells an item cheapest, compared by unit price rather than sticker price.</p>
+        <ul class="proj-bullets">
+          <li>Matches like-for-like products and converts sizes to unit prices</li>
+          <li>Plans one- and two-store trips, counting driving cost</li>
+          <li>Reads prices from receipt photos</li>
+        </ul>
+        <div class="proj-links">
+          <a class="proj-link" href="https://gowthamreddykotha14.github.io/cartcompass/" target="_blank" rel="noopener">▶ Live demo</a>
+          <a class="proj-link" href="https://github.com/GowthamReddyKotha14/cartcompass" target="_blank" rel="noopener">⌥ View repo →</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <div>
+            <div class="proj-title">Data Quality Watchdog</div>
+            <div class="proj-stack">Python · Anomaly Detection · NOAA data</div>
+          </div>
+          <span class="proj-badge">Data Engineering</span>
+        </div>
+        <p class="proj-desc">Benchmarks three anomaly detectors for a data pipeline against realistic injected incidents.</p>
+        <ul class="proj-bullets">
+          <li>Scores detection, speed and false alarms across 10 simulated years</li>
+          <li>Best detector caught 7.8 of 8 incidents at 0.10 false alarms a month</li>
+          <li>Runs backfills, daily updates and checks on NOAA data</li>
+        </ul>
+        <div class="proj-links">
+          <a class="proj-link" href="https://gowthamreddykotha14.github.io/dq-watchdog/" target="_blank" rel="noopener">▶ Live demo</a>
+          <a class="proj-link" href="https://github.com/GowthamReddyKotha14/dq-watchdog" target="_blank" rel="noopener">⌥ View repo →</a>
+        </div>
+      </div>
+
 
       <div class="proj-card reveal">
         <div class="proj-top">
@@ -529,51 +659,6 @@
   </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="inner">
-    <div class="s-eyebrow reveal">Recognition</div>
-    <h2 class="s-title reveal">Certifications</h2>
-    <div class="cert-list">
-      <div class="cert-item progress reveal">
-        <div class="cert-icon">IP</div>
-        <div>
-          <div class="cert-name">IBM Generative AI Engineering Professional Certificate</div>
-          <div class="cert-desc">IBM · In Progress</div>
-        </div>
-      </div>
-      <div class="cert-item reveal">
-        <div class="cert-icon">DA</div>
-        <div>
-          <div class="cert-name">Data Analytics Certification — NxtWave</div>
-          <div class="cert-desc">Data analysis, visualization, and reporting</div>
-        </div>
-      </div>
-      <div class="cert-item reveal">
-        <div class="cert-icon">PY</div>
-        <div>
-          <div class="cert-name">Python Programming Certification — NxtWave</div>
-          <div class="cert-desc">Python for data analysis and scripting</div>
-        </div>
-      </div>
-      <div class="cert-item reveal">
-        <div class="cert-icon">DB</div>
-        <div>
-          <div class="cert-name">MySQL Database Certification — NxtWave</div>
-          <div class="cert-desc">Database design, query optimization, data management</div>
-        </div>
-      </div>
-      <div class="cert-item reveal">
-        <div class="cert-icon">WD</div>
-        <div>
-          <div class="cert-name">Web Development Certification — NxtWave</div>
-          <div class="cert-desc">HTML, CSS, Bootstrap, responsive design</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact">
   <div class="inner">
@@ -601,6 +686,26 @@
   const mob = document.getElementById('mob');
   hbg.addEventListener('click', () => mob.classList.toggle('open'));
   mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mob.classList.remove('open')));
+
+  // typed roles in the hero
+  (function(){
+    const el = document.getElementById('typedRole');
+    const lead = el.previousElementSibling;
+    const roles = ['Software Engineer','Full-Stack Developer','AI / ML Engineer','Data Engineer','Data Analyst','Cloud & DevOps Engineer'];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const wait = ms => new Promise(done => setTimeout(done, ms));
+    (async () => {
+      el.textContent = '';
+      for (let i = 0; ; i = (i + 1) % roles.length) {
+        const role = roles[i];
+        lead.textContent = /^[AEIOU]/.test(role) ? "I'm an " : "I'm a ";
+        for (let n = 1; n <= role.length; n++) { el.textContent = role.slice(0, n); await wait(80); }
+        await wait(1600);
+        for (let n = role.length - 1; n >= 0; n--) { el.textContent = role.slice(0, n); await wait(40); }
+        await wait(250);
+      }
+    })();
+  })();
 
   // scroll reveal
   const observer = new IntersectionObserver((entries) => {
